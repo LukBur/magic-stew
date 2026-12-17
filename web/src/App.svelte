@@ -42,6 +42,7 @@
   import { TimerDiagnostics } from './lib/timer-diagnostics';
   import { DiagnosticWriter } from './lib/diagnostic-writer';
   import type {CameraCaptureMetrics} from './lib/camera-metrics';
+  import ReconstructionExport from './lib/ReconstructionExport.svelte';
   import {TimerReplayStore,replayReconstruction,type TimerReplay} from './lib/timer-replay';
   import {LocalReplayStorage,TimerReplayCache} from './lib/timer-replay-cache';
   import {TimerCaptureGate} from './lib/timer-capture';
@@ -1740,6 +1741,9 @@
             ></span>{sourceName}</span
           >
         </div>
+        {#if sourceKind === "video" && reconstructionComplete && !trimming && moveSearch}
+          <ReconstructionExport scramble={moveSearch.config.scramble} moves={displayedSteps.flatMap(step=>step.state_moves)} seconds={reconstructionDuration} />
+        {/if}
         <div class="reconstruction-pair" class:with-timer-replay={activeTab === 'timer'} class:with-projection={sourceKind === "video" && reconstructionComplete && !trimming}>
         <div
           class="stage"

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ReconstructionExport from './ReconstructionExport.svelte';
   import { onMount } from 'svelte';
   import { CubeTimerClock, TIMER_HOLD_MS, formatTimer, solveTime, timerAverage, readTimerSolves, compactTimerReconstruction,timerReconstructionStatus,timerSessionRows } from './cube-timer';
   import type { Penalty, TimerSolve, TimerReconstructionResult } from './cube-timer';
@@ -242,6 +243,9 @@
       <div class="timer-modal-result" role="status"><strong>{reconstruction?timerReconstructionStatus(reconstruction).label:'Pending'}</strong>
         {#if reconstruction?.message}<span>{reconstruction.message}</span>{/if}
       </div>
+      {#if selectedReconstruction?.moves?.length}
+        <ReconstructionExport scramble={selected.scramble} moves={selectedReconstruction.moves} seconds={selected.elapsedMs/1000} />
+      {/if}
       {#if reconstruction?.moves?.length && !replays[selected.id]}<p class="timer-modal-moves"><strong>{reconstruction.status==='solved'?'Full reconstruction':'Partial reconstruction'}</strong> {reconstruction.moves.join(' ')}</p>{/if}
       <TpsGraph compact steps={selectedReconstruction?.result?.steps??[]} turns={selectedReconstruction?.turnEvents} moves={selectedReconstruction?.moves}
         fps={selectedReconstruction?.config?.fps??replays[selected.id]?.clockFps??1000}
